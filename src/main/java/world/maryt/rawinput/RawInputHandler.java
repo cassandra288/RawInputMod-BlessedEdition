@@ -6,10 +6,11 @@ import net.java.games.input.Mouse;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.util.MouseHelper;
-import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.ChatComponentText;
 import net.minecraftforge.client.event.GuiOpenEvent;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.network.FMLNetworkEvent.ClientConnectedToServerEvent;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraft.client.entity.EntityClientPlayerMP;
 import org.apache.commons.lang3.ArrayUtils;
 import world.maryt.rawinput.config.Config;
 
@@ -81,7 +82,7 @@ public class RawInputHandler {
     }
 
     public static void toggleRawInput(boolean isManual) {
-        EntityPlayerSP player = Minecraft.getMinecraft().player;
+        EntityPlayerSP player = Minecraft.getMinecraft().thePlayer;
         float saveYaw = player.rotationYaw;
         float savePitch = player.rotationPitch;
 
@@ -89,14 +90,14 @@ public class RawInputHandler {
             Minecraft.getMinecraft().mouseHelper = new MouseHelper();
             Minecraft.getMinecraft().mouseHelper.grabMouseCursor();
             if(isManual) {
-                Minecraft.getMinecraft().player.sendMessage(new TextComponentString("Toggled OFF"));
+                Minecraft.getMinecraft().thePlayer.addChatMessage(new ChatComponentText("Toggled OFF"));
                 disabledManually = true;
             }
         } else {
             Minecraft.getMinecraft().mouseHelper = new RawMouseHelper();
             Minecraft.getMinecraft().mouseHelper.grabMouseCursor();
             if(isManual) {
-                Minecraft.getMinecraft().player.sendMessage(new TextComponentString("Toggled ON"));
+                Minecraft.getMinecraft().thePlayer.addChatMessage(new ChatComponentText("Toggled ON"));
                 disabledManually = false;
             }
         }
@@ -106,16 +107,19 @@ public class RawInputHandler {
     }
 
     @SubscribeEvent
-    public void onClientConnectedToServer(ClientConnectedToServerEvent event) {
-        getMouse("onClientConnectedToServer");
+    public void onEntityJoinWorld(EntityJoinWorldEvent event) {
+        // Only trigger for the local player joining the world
+        if (event.entity instanceof EntityClientPlayerMP) {
+            getMouse("onEntityJoinWorld");
+        }
     }
 
     @SubscribeEvent
     public void onGuiOpen(GuiOpenEvent event) {
         if (disabledManually) return;
-        if (event.getGui() != null) {
-            if (Config.guiBlacklist.contains(event.getGui().getClass().getName()) &&
-                    Minecraft.getMinecraft().mouseHelper instanceof RawMouseHelper) {
+        if (event.gui != null) {
+            if (Config.guiBlacklist.contains(event.gui.getClass().getName()) &&
+                Minecraft.getMinecraft().mouseHelper instanceof RawMouseHelper) {
                 toggleRawInput(false);
             }
         } else {

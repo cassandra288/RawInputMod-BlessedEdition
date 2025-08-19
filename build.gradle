@@ -70,7 +70,7 @@ configurations {
 }
 
 minecraft {
-    mcVersion.set('1.12.2')
+    mcVersion.set('1.7.10')
 
     mcpMappingChannel.set(propertyString('mapping_channel'))
     mcpMappingVersion.set(propertyString('mapping_version'))

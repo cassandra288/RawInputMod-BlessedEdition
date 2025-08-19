@@ -29,10 +29,11 @@ repositories {
 }
 
 dependencies {
+    // Removing these dependencies for now, as they are not built for 1.7.10
     // Include StripLatestForgeRequirements by default for the dev env, saves everyone a hassle
-    runtimeOnly 'com.cleanroommc:strip-latest-forge-requirements:1.0'
+    //runtimeOnly 'com.cleanroommc:strip-latest-forge-requirements:1.0'
     // Include OSXNarratorBlocker by default for the dev env, for M1+ Macs
-    runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
+    //runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
 
     // Temp Fix
     // https://mvnrepository.com/artifact/net.java.jinput/jinput

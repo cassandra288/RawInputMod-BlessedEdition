@@ -2,7 +2,7 @@
 
 ## Overview
 
-Use raw input on Minecraft 1.12.2. Make mouse input feel smoother and fix mouse jitter.
+Use raw input on Minecraft 1.7.10. Make mouse input feel smoother and fix mouse jitter.
 
 Besides, if you have encountered some issue like mouse cannot work properly in some GUIs (Astral Sorcery's Observatory GUI for example) after installed RawInput, you may switch to this fork to solve the problem without having to delete this mod.
 

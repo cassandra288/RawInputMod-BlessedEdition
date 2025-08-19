@@ -2,13 +2,13 @@ package world.maryt.rawinput;
 
 import java.util.Map;
 
-import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 
 /**
  * Coremod plugin that transforms jinput classes with ASM
  * This ensures our safety check is applied before problematic input devices can crash the game
  */
-@IFMLLoadingPlugin.MCVersion("1.12.2")
+@IFMLLoadingPlugin.MCVersion("1.7.10")
 @IFMLLoadingPlugin.Name("RawInput Coremod")
 public class RawInputCorePlugin implements IFMLLoadingPlugin {
   @Override

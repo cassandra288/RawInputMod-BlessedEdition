@@ -29,14 +29,14 @@ public class Config {
     public static void loadConfig() {
         // GUI Blacklist
         String[] list = latestConfig.getStringList("guiBlackList",
-                Configuration.CATEGORY_CLIENT,
+                "client",
                 new String[]{"hellfirepvp.astralsorcery.client.gui.GuiObservatory"},
                 "All GUIs whose class names are in this list will disable RawInput.");
         if (list.length > 0) {guiBlacklist = Sets.newHashSet(list);}
 
         // Operating System Check
         String enable = latestConfig.getString("iNeedThisMod",
-                Configuration.CATEGORY_CLIENT,
+                "client",
                 "auto",
                 "Here are three options:\n" +
                         "\"true\": force entire functionality of mod to be enabled.\n" +
